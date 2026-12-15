@@ -1,9 +1,9 @@
-import C from "../config.js?v=20261215080742";
-import { h, safeUrl } from "../lib/dom.js?v=20261215080742";
-import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261215080742";
-import { liveEvents } from "../lib/events-live.js?v=20261215080742";
-import { contactForm } from "../lib/forms.js?v=20261215080742";
-import { head } from "../components/pagehead.js?v=20261215080742";
+import C from "../config.js?v=20261215185259";
+import { h, safeUrl } from "../lib/dom.js?v=20261215185259";
+import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261215185259";
+import { liveEvents } from "../lib/events-live.js?v=20261215185259";
+import { contactForm } from "../lib/forms.js?v=20261215185259";
+import { head } from "../components/pagehead.js?v=20261215185259";
 
 export default async function event(main) {
   const id = new URLSearchParams(location.search).get("e");
@@ -14,9 +14,9 @@ export default async function event(main) {
     document.title = e.title + " · " + C.name;
     const form = h("div");
     if (e.date < todayISO()) form.append(h("p", { class: "note" }, "Registration for this event has closed. ", h("a", { href: "calendar.html" }, "See upcoming events"), "."));
-    else form.append(contactForm({ cfg: C.registerForm, button: "Reserve my spot", more: /vision board/i.test(e.title) ? C.visionQuestions : [], extraValues: { event: `${e.title} (${e.date})` },
+    else form.append(contactForm({ cfg: C.registerForm, button: "Reserve my spot", more: C.registerQuestions, askEmail: false,
       success(bot) {
-        form.replaceChildren(bot ? "" : h("div", { class: "note", role: "status" }, h("h3", null, "You're on the list."), h("p", null, "We've received your registration and will confirm your spot soon.")),
+        form.replaceChildren(bot ? "" : h("div", { class: "note", role: "status" }, h("h3", null, "You're on the list."), h("p", null, "We've received your registration and will confirm your spot on WhatsApp.")),
           !bot && safeUrl(e.link) && h("p", null, h("a", { class: "btn", href: safeUrl(e.link), rel: "noopener" }, "Payment and details")));
       } }));
     return h("div", { class: "event-grid" }, h("div", null, h("h1", null, e.title),

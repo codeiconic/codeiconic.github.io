@@ -39,14 +39,11 @@ export default {
 
   // Google Forms: `action` is the form's .../formResponse URL, `fields` maps our fields to its entry.NNN ids.
   registerForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSd2PQBLORqpE-TgJrJrn6kV2Yaf5Zgv2z30uUzO0IDJWUzHhA/formResponse",
-    fields: { event: "entry.438693767", name: "entry.2092647898", email: "entry.997670100", phone: "entry.1932758490",
-      word: "entry.1459549801", lifestyle: "entry.537801908", health: "entry.1503069684", career: "entry.1519525286",
-      experience: "entry.1487492985", relationship: "entry.189304432", finances: "entry.1726879193", dreams: "entry.1994618941" } },
-  // Extra optional questions, shown only on events whose title contains "vision board". Keys match registerForm.fields.
-  visionQuestions: [
-    ["word", "Describe your 2027 in one word (optional)", { maxlength: 40 }],
-    ...[["lifestyle", "Lifestyle goals"], ["health", "Health goals"], ["career", "Career goals"], ["experience", "Experience goals"], ["relationship", "Relationship goals"], ["finances", "Finances goals"], ["dreams", "Your dreams"]]
-      .map(([k, t]) => [k, t + " for 2027 (optional)", { rows: 3, maxlength: 1000 }])
+    fields: { name: "entry.2092647898", phone: "entry.1932758490", who: "entry.1459549801", goals: "entry.537801908" } },
+  // The two questions on the registration form besides name and phone. Keys match registerForm.fields.
+  registerQuestions: [
+    ["who", "Describe who you want to be in 2027", { rows: 3, maxlength: 1000, required: true }],
+    ["goals", "List down your goals for 2027", { rows: 5, maxlength: 1000, required: true }]
   ],
   memberForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSfWJ9Ootrg3DxA1UAmzwD61qAPnmeibn3cZsTNs1lgaDydjjA/formResponse",
     fields: { message: "entry.438693767", name: "entry.2092647898", email: "entry.997670100", phone: "entry.1932758490" } },
