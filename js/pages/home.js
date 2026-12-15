@@ -1,9 +1,9 @@
 /* Home, top to bottom: hero · what we do · what's on (with a countdown) · founder · join · Instagram. Events refresh themselves. */
-import C from "../config.js?v=20261215191358";
-import { h } from "../lib/dom.js?v=20261215191358";
-import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215191358";
-import { hero } from "../components/hero.js?v=20261215191358";
-import * as P from "../components/parts.js?v=20261215191358";
+import C from "../config.js?v=20261215191945";
+import { h } from "../lib/dom.js?v=20261215191945";
+import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215191945";
+import { hero } from "../components/hero.js?v=20261215191945";
+import * as P from "../components/parts.js?v=20261215191945";
 
 const section = (cls, ...kids) => h("section", { class: "wrap section " + cls }, ...kids);
 const head = (a, b, ...more) => h("div", { class: "section-head" }, h("h2", null, a, h("em", null, b)), ...more);

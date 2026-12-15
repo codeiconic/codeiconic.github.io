@@ -49,8 +49,8 @@ export default {
     fields: { name: "entry.2092647898", phone: "entry.1932758490", who: "entry.1459549801", goals: "entry.537801908" } },
   // The two questions on the registration form besides name and phone. Keys match registerForm.fields.
   registerQuestions: [
-    ["who", "Describe who you want to be in 2027", { rows: 3, maxlength: 1000, required: true }],
-    ["goals", "List down your goals for 2027 (be as specific as you can be)", { rows: 5, maxlength: 1000, required: true }]
+    ["who", "Describe who you want to be in 2027 (be as specific as you can be)", { rows: 3, maxlength: 1000, required: true }],
+    ["goals", "List down your goals (Health, Wealth, Experience, Career, Lifestyle and Mindset)", { rows: 5, maxlength: 1000, required: true }]
   ],
   memberForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSfWJ9Ootrg3DxA1UAmzwD61qAPnmeibn3cZsTNs1lgaDydjjA/formResponse",
     fields: { message: "entry.438693767", name: "entry.2092647898", email: "entry.997670100", phone: "entry.1932758490" } },
