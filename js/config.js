@@ -1,9 +1,13 @@
 // Everything you may want to edit lives here. Events live in the Google Sheet.
 export default {
   name: "code:iconic",
-  headline: "Finally, a space that's yours.",
-  lede: "code:iconic is a women's social club in Chennai. Brunches, themed nights, creative workshops, picnics and trips. Free to join.",
-  tagline: "The energy. The dress. The life. Finally, a space that's yours.",
+  siteUrl: "https://codeiconic.co.in",   // custom domain (GoDaddy DNS -> GitHub Pages); also written to CNAME, sitemap and share tags
+  heroTitle: ["Meet women in Chennai.", "Make things together."],   // [plain line, script accent line]
+  lede: "code:iconic is a free women's social club in Chennai. We meet for crochet, journaling, picnics, brunch and book club. Join in a minute, then come to whatever sounds fun.",
+  tagline: "Free to join. Come to one event and see how it feels.",
+  founderLine: "Jaisu started code:iconic so women in Chennai would have somewhere to meet, make things and talk. Say hi at the next event.",
+  joinTitle: ["Joining is ", "free."],
+  joinLine: "Leave your name and number and we'll be in touch about the next event.",
   instagram: "https://instagram.com/code.iconic",
   instagramHandle: "@code.iconic",
   instagramStats: null,   // e.g. { posts: 12, followers: 340, following: 80 } (hidden until you add real numbers)
@@ -17,10 +21,10 @@ export default {
   // [title, line, photo in images/archive or images/]
   pillars: [
     ["Crochet workshops", "Learn a stitch and make something soft.", "images/archive/crochet.webp"],
-    ["Journaling & vision boards", "Cut, paste and dream out loud, pen in hand.", "images/slide3.webp"],
+    ["Journaling & vision boards", "Cut, paste and write down what you want next.", "images/slide3.webp"],
     ["Picnics", "Blankets, snacks and open sky.", "images/archive/circle-1.webp"],
     ["Brunch", "Long tables and good food.", "images/slide1.webp"],
-    ["Galentine's", "A night to celebrate your people.", "images/slide2.webp"],
+    ["Galentine's", "A night out with your best people.", "images/slide2.webp"],
     ["Book club", "Read, sip and talk it over.", "images/archive/group-1.webp"]
   ],
   // Home page slideshow photos live in /images
@@ -32,7 +36,7 @@ export default {
     { image: "images/slide5.webp", heading: "Cut. Paste. Dream." },
     { image: "images/slide6.webp", heading: "Proud of what we made" }
   ],
-  contactNote: "We'd love to hear from you.",
+  contactNote: "Questions about an event or about joining? Message Jaisu and she'll reply.",
 
   // Google Sheet > File > Share > Publish to web > CSV
   eventsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ0JDY3tDtsbVejQI17tjiOvlFl_EyL41-ZJjNhqUY-BFcjrp9rqZIGYzh2xm3n9rcGbTgJ5b1uHwy/pub?output=csv",

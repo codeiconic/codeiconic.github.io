@@ -42,8 +42,9 @@ def mini(css):
 open("css/site.css", "w").write("\n".join(mini(open(f"css/{n}.css").read()) for n in ORDER))
 
 # ---- 3. pages ----
-NAV = [("Events", "calendar.html"), ("Archive", "past.html"), ("About", "about.html"), ("Contact", "contact.html")]
-MENU = [("Home", "index.html")] + NAV + [("Join free", "membership.html")]
+NAV = [("Events", "calendar.html"), ("Archive", "past.html"), ("About", "about.html")]   # Contact lives in the footer and the menu
+MENU = [("Home", "index.html")] + NAV + [("Contact", "contact.html"), ("Join free", "membership.html")]
+URL = C["siteUrl"].rstrip("/")
 digits = re.sub(r"\D", "", C["phone"])[-10:]
 tel, wa = "tel:+91" + digits, f"https://wa.me/91{digits}?text=Hi%20code%3Aiconic"
 PARENT = {"event.html": "calendar.html"}   # inner pages keep their parent button highlighted
@@ -73,13 +74,13 @@ def hero():
     slides = "".join(f'<img src="{s["image"]}" alt="{"Women at a code:iconic event" if i == 0 else ""}"' + (' class="on" fetchpriority="high" decoding="async"' if i == 0 else ' loading="lazy" decoding="async"') + ">" for i, s in enumerate(C["slides"]))
     n = len(C["slides"])
     return ('<section class="hero-full" aria-label="Welcome"><div class="slides">' + slides + '</div>'
-            f'<div class="wrap hero-in"><p class="club">code<b>:</b>iconic</p><p class="eyebrow">Women\'s social club · Chennai</p><h1>Finally, a space that\'s <em>yours.</em></h1><p class="lead">{C["lede"]}</p>'
+            f'<div class="wrap hero-in"><p class="club">code<b>:</b>iconic</p><p class="eyebrow">Women\'s social club · Chennai</p><h1>{C["heroTitle"][0]} <em>{C["heroTitle"][1]}</em></h1><p class="lead">{C["lede"]}</p>'
             '<div class="cta"><a class="btn" href="membership.html">Join free</a><a class="btn ghost" href="#events">See what\'s on</a></div></div>'
             f'<div class="wrap hero-ctrl"><span id="hero-count">01 / {n:02d}</span><div><button id="hero-prev" type="button" aria-label="Previous photo">{icon("left", 18)}</button><button id="hero-next" type="button" aria-label="Next photo">{icon("right", 18)}</button>'
             f'<button id="hero-pp" type="button" aria-label="Pause slideshow">{icon("pause", 18)}<template>{icon("play", 18)}</template></button></div></div></section>')
 
 PAGES = {  # file: (data-page, title, description, uses events sheet)
-    "index.html": ("home", "code:iconic · Women's social club in Chennai", "A free-to-join women's social club in Chennai. Crochet, journaling, picnics, brunch, vision boards, Galentine's and book club.", True),
+    "index.html": ("home", "code:iconic · Women's social club in Chennai", "A free women's social club in Chennai. Crochet, journaling, picnics, brunch, vision boards, Galentine's and book club.", True),
     "calendar.html": ("calendar", "Events · code:iconic", "Upcoming code:iconic events in Chennai. Pick a date and register.", True),
     "past.html": ("past", "Archive · code:iconic", "Photos from past code:iconic events.", True),
     "event.html": ("event", "Register · code:iconic", "Register for a code:iconic event in Chennai.", True),
@@ -103,7 +104,8 @@ for fname, (page, title, desc, uses_events) in PAGES.items():
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="images/logo/logo-og.png">
+<link rel="canonical" href="{URL}/{"" if fname == "index.html" else fname}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}/{"" if fname == "index.html" else fname}"><meta property="og:image" content="{URL}/images/logo/logo-og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{"#4A0B0C"}">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="css/site.css?v={VER}">
@@ -118,6 +120,13 @@ for fname, (page, title, desc, uses_events) in PAGES.items():
 </body></html>
 '''
     open(fname, "w").write(html)
+
+# ---- 3b. domain files: CNAME, robots.txt, sitemap.xml ----
+open("CNAME", "w").write(URL.split("//")[1] + "\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
+urls = [f for f in PAGES if f not in ("404.html", "event.html")]
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{URL}/{'' if f == 'index.html' else f}</loc></url>\n" for f in urls) + "</urlset>\n")
 
 # ---- 4. service worker ----
 s = open("sw.js").read(); open("sw.js", "w").write(re.sub(r'const VER = "[^"]*";', f'const VER = "{VER}";', s))

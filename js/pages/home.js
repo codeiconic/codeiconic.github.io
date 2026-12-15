@@ -1,11 +1,12 @@
-/* Home: full-photo hero, what we do, upcoming events, a small tile section, membership band. Events refresh themselves. */
-import C from "../config.js?v=20261215080742";
-import { h, arch } from "../lib/dom.js?v=20261215080742";
-import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215080742";
-import { hero } from "../components/hero.js?v=20261215080742";
-import * as T from "../components/tiles.js?v=20261215080742";
+/* Home, top to bottom: hero · what we do · what's on (with a countdown) · founder · join · Instagram. Events refresh themselves. */
+import C from "../config.js?v=20261215132027";
+import { h } from "../lib/dom.js?v=20261215132027";
+import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215132027";
+import { hero } from "../components/hero.js?v=20261215132027";
+import * as P from "../components/parts.js?v=20261215132027";
 
-const section = (...kids) => h("section", { class: "wrap section" }, ...kids);
+const section = (cls, ...kids) => h("section", { class: "wrap section " + cls }, ...kids);
+const head = (a, b, ...more) => h("div", { class: "section-head" }, h("h2", null, a, h("em", null, b)), ...more);
 
 export default async function home(main) {
   let events = [], failed = false;
@@ -13,26 +14,25 @@ export default async function home(main) {
   main.className = "";
 
   hero();
-  const list = h("div"), live = T.liveTiles();
+  const list = h("div"), next = P.nextUp();
   const paint = () => {
-    const up = upcoming(events).slice(0, 5);
+    const up = upcoming(events).slice(0, 4);
     list.replaceChildren(...up.map(eventRow));
-    if (!up.length) list.append(h("p", { class: "note" }, failed ? "We couldn't load events right now. Please refresh in a moment." : "New events are being planned. Follow us on Instagram to hear first."));
-    live.update(nextEvent(events));
+    if (!up.length) list.append(h("p", { class: "note" }, failed ? "We couldn't load events right now. Please refresh in a moment." : "The next dates aren't set yet. Follow us on Instagram to hear first."));
+    next.update(nextEvent(events));
   };
   paint();
 
   main.append(
-    section(h("div", { class: "section-head", id: "events" }, h("h2", null, "Upcoming ", h("em", null, "events"))), list),
-    h("section", { class: "wrap section tiles" }, h("div", { class: "section-head" }, h("h2", null, "Inside ", h("em", null, "code:iconic"))),
-      h("div", { class: "bento" }, T.heroCard(), T.orb(), T.archiveCard(), live.count, T.locCard(), live.cart, live.ticket, T.instaCard())),
+    section("", head("What we ", "do"),
+      h("ul", { class: "pillars" }, C.pillars.map(([t, line, photo]) => h("li", null, h("img", { src: photo, alt: t, loading: "lazy", width: 600, height: 450 }), h("h3", null, t), h("p", null, line))))),
+    section("", h("div", { id: "events" }), head("What's ", "on", h("a", { class: "btn ghost", href: "calendar.html" }, "All events")), next.box, list),
+    section("", P.founder()),
     h("div", { class: "wrap" }, h("section", { class: "band" },
-      h("div", null, h("h2", null, "Free to join. ", h("em", null, "Always.")), h("a", { class: "btn", href: "membership.html" }, "Join the community")),
-      h("div", { class: "duo", "aria-hidden": "true" }, [["trio.webp", "New friends"], ["table-2.webp", "Making together"]].map(([f, t]) => h("figure", { class: "polaroid" }, h("img", { src: arch(f), alt: "", loading: "lazy", width: 400, height: 500 }), h("figcaption", null, t)))))),
-    section(h("div", { class: "section-head" }, h("h2", null, "What we ", h("em", null, "do"))),
-      h("ul", { class: "pillars" }, C.pillars.map(([t, line, photo]) => h("li", null, h("img", { src: photo, alt: t, loading: "lazy", width: 600, height: 450 }), h("h3", null, t), h("p", null, line))))));
+      h("div", null, h("h2", null, C.joinTitle[0], h("em", null, C.joinTitle[1])), h("p", { class: "lead" }, C.joinLine), h("a", { class: "btn", href: "membership.html" }, "Join free")))),
+    section("", P.instaCard()));
 
-  // Keep the page current: re-read the sheet every 5 minutes (and when the tab returns), and re-check the clock every 30 seconds.
+  // Re-read the sheet every 5 minutes (and when the tab returns); re-check the clock every 30 seconds.
   const refresh = async () => { try { events = await loadEvents(true); failed = false; paint(); } catch { /* keep what we have */ } };
   setInterval(refresh, 5 * 60e3); setInterval(paint, 30e3);
   addEventListener("events-updated", () => { events = peekEvents(); paint(); });

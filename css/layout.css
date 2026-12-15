@@ -4,11 +4,11 @@
   .site-header{position:fixed;inset:var(--s4) var(--gutter) auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);pointer-events:none;
     > *{pointer-events:auto}}
   @media (min-width:1024px){.site-header{inset:var(--s5) var(--s7) auto}}
-  .logo-btn{display:grid;place-items:center;width:var(--btn-h);height:var(--btn-h);border-radius:50%;background:var(--pink);border:1px solid var(--line);box-shadow:0 .5rem 1.5rem color-mix(in srgb,var(--wine) 25%,transparent);overflow:hidden;flex:none;
+  .logo-btn{display:grid;place-items:center;width:var(--btn-h);height:var(--btn-h);border-radius:50%;background:var(--pink);border:1px solid var(--line);box-shadow:0 .5rem 1.5rem color-mix(in srgb,#000 25%,transparent);overflow:hidden;flex:none;
     img{width:78%;height:auto}}
   @media (min-width:768px){.logo-btn{width:3.75rem;height:3.75rem}}
   .header-right{display:flex;align-items:center;gap:var(--s3);margin-left:auto}
-  .pill-nav{display:none;padding:var(--s1);border-radius:999px;background:color-mix(in srgb,var(--wine) 70%,#000);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);box-shadow:0 .5rem 2rem color-mix(in srgb,var(--wine) 30%,transparent);gap:var(--s1)}
+  .pill-nav{display:none;padding:var(--s1);border-radius:999px;background:color-mix(in srgb,var(--wine) 70%,#000);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);box-shadow:0 .5rem 2rem color-mix(in srgb,#000 30%,transparent);gap:var(--s1)}
   .pill-nav a{font:500 .9rem/1 var(--display);text-decoration:none;padding:.8rem 1.2rem;border-radius:999px;color:var(--pink);transition:background .2s,color .2s;
     &:hover{background:color-mix(in srgb,var(--pink) 16%,transparent)}
     &[aria-current=page]{background:var(--pink);color:var(--wine)}}

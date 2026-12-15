@@ -8,10 +8,10 @@
     background:linear-gradient(100deg,color-mix(in srgb,var(--wine) 92%,transparent) 0%,color-mix(in srgb,var(--wine) 68%,transparent) 48%,color-mix(in srgb,var(--wine) 34%,transparent) 100%),
                linear-gradient(0deg,color-mix(in srgb,var(--wine) 78%,transparent),transparent 45%)}
   .hero-in{padding-top:7rem;padding-bottom:var(--s5)}
-  .hero-in h1{font:400 clamp(2.75rem,8.4vw,6.75rem)/.95 var(--classique);text-transform:none;letter-spacing:-.015em;max-width:10ch;margin-bottom:var(--s5);color:#fff}
-  .hero-in h1 em{display:inline-block;font-family:var(--script);font-size:1.3em;color:var(--pink);line-height:.9;padding-bottom:.12em}
+  .hero-in h1{font:400 clamp(2.75rem,8.4vw,6.75rem)/.95 var(--classique);text-transform:none;letter-spacing:-.015em;max-width:15ch;margin-bottom:var(--s5);color:#fff}
+  .hero-in h1 em{display:block;font-family:var(--script);font-size:1.3em;color:var(--pink);line-height:.9;padding-bottom:.12em}
   .hero-in .eyebrow{color:var(--pink)}
-  .hero-in .club{font:500 clamp(2.75rem,10vw,6.25rem)/1 ui-serif,"New York","Iowan Old Style",Georgia,serif;letter-spacing:.04em;color:var(--pink);margin:0 0 var(--s2);text-shadow:0 2px 1.5rem #4A0B0C99}
+  .hero-in .club{font:500 clamp(2.75rem,10vw,6.25rem)/1 ui-serif,"New York","Iowan Old Style",Georgia,serif;letter-spacing:.04em;color:var(--pink);margin:0 0 var(--s2);text-shadow:0 2px 1.5rem #0006}
   .hero-in .club + .eyebrow{margin-bottom:var(--s5)}
   .hero-in .lead{color:color-mix(in srgb,var(--pink) 92%,#fff);margin-bottom:var(--s4);max-width:40ch}
   .cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
@@ -29,94 +29,37 @@
   .pillars h3{font:400 var(--fs-h3)/1.1 var(--impact);text-transform:uppercase;letter-spacing:.03em}
   .pillars p{color:var(--muted);font:400 var(--fs-sm)/1.5 var(--ui)}
 
-  /* ---------- tiles (bento): nothing here is clickable except Instagram ---------- */
-  .tiles{max-width:calc(60rem + var(--gutter) * 2)}
-  .bento{position:relative;display:grid;gap:var(--s3);max-width:60rem;margin-inline:auto;font-size:.875rem;grid-template-columns:1fr;cursor:default;
-    grid-template-areas:"hero" "orb" "archive" "count" "loc" "cart" "ticket" "insta"}
-  .bento > .card{min-height:10rem;padding:var(--s3);border-radius:1.25rem;background:var(--card-bg)}
-  @media (min-width:768px){
-    .bento{grid-template-columns:repeat(2,1fr);grid-template-areas:"hero hero" "orb orb" "archive count" "loc loc" "cart ticket" "insta insta"}
-    .bento > .loc{min-height:6rem}
-  }
-  @media (min-width:1024px){
-    .bento{--r1:9rem;--r2:9rem;grid-template-columns:repeat(4,1fr);grid-template-rows:var(--r1) var(--r2) 12rem 6rem;
-      grid-template-areas:"archive hero hero loc" "archive hero hero count" "cart cart ticket ticket" "insta insta insta insta"}
-    .bento > .card{min-height:0}
-    .cart,.ticket-card{padding-top:var(--s3)!important}
-    .hero-card{padding-bottom:0}
-  }
-
-  .hero-card h2{font-size:var(--fs-h1)}
-  .hero-card{grid-area:hero;justify-content:flex-start;min-height:14rem;
-    h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-  .tilt{display:flex;gap:var(--s2);justify-content:center;align-items:flex-start;padding-top:var(--s2)}
-  .tilt .polaroid{width:31%;max-width:7.5rem;
-    &:nth-child(1){rotate:-4deg;translate:0 .25rem}&:nth-child(2){rotate:2deg;translate:0 -.375rem}&:nth-child(3){rotate:-3deg;translate:0 .5rem}}
-  .tilt figcaption{font-size:var(--fs-sm)}
-
-  /* centre: the plain logo in a circle cut out of the three cards it overlaps (it paints the same fixed page gradient; each card is masked by the same circle) */
-  .orb{grid-area:orb;position:relative;justify-self:center;display:grid;place-items:center;width:min(62vw,12rem);aspect-ratio:1;z-index:5;margin-block:calc(var(--s6) * -1);border-radius:50%;
-    background-color:var(--bg);background-image:var(--page-bg);background-attachment:fixed;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:.5rem}
-  .orb img{width:82%;height:auto}
-  @media (min-width:1024px){
-    .orb{position:absolute;left:50%;top:calc(var(--r1) + var(--r2) + var(--s3) * 1.5);translate:-50% -50%;width:13rem;margin:0;pointer-events:none}
-    .bento{--cut:7.25rem;--half:calc(var(--s3) / 2)}
-    .hero-card{-webkit-mask:radial-gradient(circle at 50% calc(100% + var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px));mask:radial-gradient(circle at 50% calc(100% + var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px))}
-    .cart{-webkit-mask:radial-gradient(circle at calc(100% + var(--half)) calc(0px - var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px));mask:radial-gradient(circle at calc(100% + var(--half)) calc(0px - var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px))}
-    .ticket-card{-webkit-mask:radial-gradient(circle at calc(0px - var(--half)) calc(0px - var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px));mask:radial-gradient(circle at calc(0px - var(--half)) calc(0px - var(--half)),#0000 var(--cut),#000 calc(var(--cut) + .5px))}
-  }
-
-  .archive{grid-area:archive;padding-bottom:var(--s4)}
-  .fan{position:relative;flex:1;min-height:9rem}
-  .fan .polaroid{position:absolute;left:50%;top:0;width:min(54%,10.625rem);translate:-50% 0;transform-origin:50% 100%;
-    &:nth-child(1){rotate:-10deg;translate:-90% .875rem}&:nth-child(2){rotate:0deg;z-index:1}&:nth-child(3){rotate:10deg;translate:-10% .875rem}}
-  .archive h3{font:400 var(--fs-h3)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em}
-
-  .count{grid-area:count;align-items:center;text-align:center;justify-content:center;gap:var(--s3)}
-  .count .eyebrow{margin:0}
-  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);width:100%;max-width:18rem}
+  /* ---------- next gathering: title left, countdown right ---------- */
+  .next{display:grid;gap:var(--s5);align-items:center;padding:var(--s5);margin-bottom:var(--s5);background:var(--card-bg);border:1px solid var(--line);border-radius:var(--r)}
+  .next[hidden]{display:none}
+  .next .eyebrow{margin-bottom:var(--s2)}
+  .next h3{font:400 var(--fs-h1)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em;margin-bottom:var(--s2)}
+  @media (min-width:768px){.next{grid-template-columns:1fr auto;gap:var(--s7);padding:var(--s6)}}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);width:100%;max-width:20rem}
   .cd div{text-align:center}
-  .cd b{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--deep);border-radius:var(--r-sm);background:var(--deep);color:var(--on-deep);font:400 clamp(1.1rem,2vw,1.5rem)/1 var(--impact);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .cd b{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-sm);background:var(--deep);color:var(--on-deep);font:400 clamp(1.25rem,3vw,1.75rem)/1 var(--impact);letter-spacing:.02em;font-variant-numeric:tabular-nums}
   .cd span{display:block;margin-top:var(--s2);font:500 .625rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
-  .loc{grid-area:loc;justify-content:space-between}
-  .loc .eyebrow{margin:0}
-  .loc h3{font:400 var(--fs-h2)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em;margin-bottom:var(--s1)}
+  /* ---------- founder ---------- */
+  .founder{display:grid;gap:var(--s5);align-items:center}
+  .founder img{width:100%;max-height:26rem;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+  .founder h2{font-size:clamp(2.25rem,5vw,4rem);line-height:1;margin-bottom:var(--s4)}
+  .founder .lead{max-width:36ch;margin-bottom:var(--s5)}
+  @media (min-width:768px){.founder{grid-template-columns:.8fr 1fr;gap:var(--s7)}.founder img{max-height:32rem}}
 
-  /* event cartridge + ticket sit side by side under the logo, each with room to breathe */
-  .cart{grid-area:cart;flex-direction:row;align-items:center;justify-content:center;gap:var(--s5);padding:var(--s3) var(--s5)}
-  .cartridge{position:relative;flex:none;width:min(46%,9.5rem);aspect-ratio:4/5;border:1px solid var(--deep);border-radius:.625rem .625rem .875rem .875rem;background:linear-gradient(color-mix(in srgb,var(--pink) 88%,#fff),color-mix(in srgb,var(--pink) 70%,var(--wine)));padding:var(--s4) var(--s2) var(--s2);box-shadow:0 .875rem 1.875rem color-mix(in srgb,#000 40%,transparent);transform:rotate(-3deg)}
-  .cartridge::before{content:"";position:absolute;inset:.375rem .625rem auto;height:.625rem;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--wine) 35%,transparent) 0 2px,#0000 2px 6px);border-radius:3px}
-  .cartridge .win{height:100%;border-radius:.375rem;overflow:hidden;background:var(--wine);img{width:100%;height:100%;object-fit:cover}}
-  .cart .eyebrow{margin:0 0 var(--s2)}
-  .cart h3{font:400 var(--fs-h2)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em}
-  .ticket-card{grid-area:ticket;padding:var(--s3) var(--s5);justify-content:center}
-  .ticket{position:relative;display:grid;grid-template-columns:1fr 2.75rem;border:1px solid var(--deep);border-radius:.5rem;background:var(--deep);color:var(--on-deep);box-shadow:0 .875rem 1.875rem color-mix(in srgb,#000 40%,transparent),.375rem .375rem 0 color-mix(in srgb,var(--pink) 45%,var(--wine));transform:rotate(-3deg);margin:var(--s2) var(--s3);overflow:hidden}
-  .ticket > div{padding:var(--s3)}
-  .ticket small{font:600 .5625rem/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase}
-  .ticket h3{font:400 clamp(1.25rem,2vw,1.75rem)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em;color:var(--on-deep);margin:var(--s2) 0}
-  .ticket p{font:400 .6875rem/1.5 var(--ui)}
-  .ticket .stub{padding:0;border-left:2px dashed var(--on-deep);display:grid;place-items:center
-    ;span{writing-mode:vertical-rl;font:400 .875rem/1 var(--impact);letter-spacing:.3em;rotate:180deg}}
-  .ticket::before,.ticket::after{content:"";position:absolute;left:calc(100% - 2.75rem - .4375rem);width:.875rem;height:.875rem;border-radius:50%;background:var(--wine)}
-  .ticket::before{top:-.4375rem}.ticket::after{bottom:-.4375rem}
-
-  /* Instagram: the one link. A full-width strip: logo + handle on the left, real photos filling the middle, the button on the right. */
-  .insta{grid-area:insta;flex-direction:row;align-items:center;justify-content:space-between;gap:var(--s4);text-decoration:none;cursor:pointer;padding:var(--s3) var(--s4)}
+  /* ---------- Instagram strip ---------- */
+  .insta{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);text-decoration:none;padding:var(--s3) var(--s4);background:var(--card-bg);border:1px solid var(--line);border-radius:var(--r);transition:translate .2s,border-color .2s}
   .insta .who{display:flex;align-items:center;gap:var(--s3);min-width:0}
   .insta .avatar{display:grid;place-items:center;width:var(--btn-h);height:var(--btn-h);border:1px solid var(--line);border-radius:50%;background:var(--pink);overflow:hidden;flex:none;img{width:82%}}
   .insta h3{font:400 var(--fs-h3)/1 var(--impact);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
   .insta .thumbs{display:none;gap:var(--s2);margin-inline:auto;img{width:3.25rem;height:3.25rem;object-fit:cover;border:1px solid var(--line);border-radius:var(--r-sm)}}
   .insta .btn{flex:none;background:var(--pink);color:var(--wine);border-color:var(--pink)}
   @media (min-width:768px){.insta .thumbs{display:flex}}
-  a.insta:hover{border-color:var(--pink);translate:0 -2px}
+  .insta:hover{border-color:var(--pink);translate:0 -2px}
 
   /* ---------- membership band ---------- */
   .band{margin-top:var(--s7);background:var(--deep);color:var(--on-deep);border:1px solid var(--deep);border-radius:var(--r);padding:var(--s6) var(--s5);display:grid;gap:var(--s5);align-items:center}
-  .band h2{color:var(--on-deep);font-size:clamp(2.75rem,6.5vw,5rem);margin-bottom:var(--s5)}
+  .band h2{color:var(--on-deep);font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:var(--s4)}
+  .band .lead{max-width:34ch;margin-bottom:var(--s5);color:var(--on-deep)}
   .band .btn{background:var(--on-deep);color:var(--deep);border-color:var(--on-deep)}
-  .duo{position:relative;min-height:15rem;
-    figure{position:absolute;width:52%}
-    figure:nth-child(1){left:0;top:0;rotate:-5deg}figure:nth-child(2){right:0;top:2rem;rotate:4deg}}
-  @media (min-width:768px){.band{grid-template-columns:1.15fr .85fr;gap:var(--s7);padding:var(--s7)}.duo{min-height:20rem}}
 }
