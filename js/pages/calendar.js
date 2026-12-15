@@ -1,7 +1,7 @@
-import { h } from "../lib/dom.js?v=20261215132027";
-import { upcoming, monthName, eventRow } from "../lib/events.js?v=20261215132027";
-import { liveEvents } from "../lib/events-live.js?v=20261215132027";
-import { head } from "../components/pagehead.js?v=20261215132027";
+import { h } from "../lib/dom.js?v=20261215133212";
+import { upcoming, monthName, eventRow } from "../lib/events.js?v=20261215133212";
+import { liveEvents } from "../lib/events-live.js?v=20261215133212";
+import { head } from "../components/pagehead.js?v=20261215133212";
 
 export default async function calendar(main) {
   const list = h("div");
