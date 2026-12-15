@@ -1,9 +1,9 @@
 /* Home: full-photo hero, what we do, upcoming events, a small tile section, membership band. Events refresh themselves. */
-import C from "../config.js?v=20261215075135";
-import { h, arch } from "../lib/dom.js?v=20261215075135";
-import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215075135";
-import { hero } from "../components/hero.js?v=20261215075135";
-import * as T from "../components/tiles.js?v=20261215075135";
+import C from "../config.js?v=20261215075145";
+import { h, arch } from "../lib/dom.js?v=20261215075145";
+import { loadEvents, peekEvents, upcoming, nextEvent, eventRow } from "../lib/events.js?v=20261215075145";
+import { hero } from "../components/hero.js?v=20261215075145";
+import * as T from "../components/tiles.js?v=20261215075145";
 
 const section = (...kids) => h("section", { class: "wrap section" }, ...kids);
 
