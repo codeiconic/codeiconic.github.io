@@ -43,14 +43,6 @@ export default {
   memberForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSfWJ9Ootrg3DxA1UAmzwD61qAPnmeibn3cZsTNs1lgaDydjjA/formResponse",
     fields: { message: "entry.438693767", name: "entry.2092647898", email: "entry.997670100", phone: "entry.1932758490" } },
 
-  // Photos for the home tiles, gallery and past-events page. Files live in /images/archive
-  archive: [
-    ["group-1.webp", "The whole circle"], ["crochet.webp", "Crochet and chats"], ["table-1.webp", "Around the workshop table"],
-    ["table-2.webp", "Making things together"], ["circle-1.webp", "Mood board morning"], ["circle-2.webp", "Proud of what we made"],
-    ["hug.webp", "Hellos at the door"], ["sparkle.webp", "Little sparkly details"], ["gather.webp", "Everyone arrives"],
-    ["mugs.webp", "Journals and smiles"], ["trio.webp", "New friends"]
-  ],
-
   // Founder page (about.html). Design only: swap in the real words later.
   story: {
     kicker: "Founder",
