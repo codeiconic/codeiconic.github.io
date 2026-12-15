@@ -1,7 +1,7 @@
 /* Founder page: same page head as Archive, then the story beside a photo. */
-import C from "../config.js?v=20261215075145";
-import { h } from "../lib/dom.js?v=20261215075145";
-import { head } from "../components/pagehead.js?v=20261215075145";
+import C from "../config.js?v=20261215080742";
+import { h } from "../lib/dom.js?v=20261215080742";
+import { head } from "../components/pagehead.js?v=20261215080742";
 
 export default function about(main) {
   const S = C.story, img = (src, alt, w, hh) => h("img", { src, alt, loading: "lazy", width: w, height: hh });

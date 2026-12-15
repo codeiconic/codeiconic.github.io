@@ -1,8 +1,8 @@
-import { $ } from "./lib/dom.js?v=20261215075145";
+import { $ } from "./lib/dom.js?v=20261215080742";
 
 const page = document.body.dataset.page;
 const main = $("#main");
 if (page !== "home") main.classList.add("wrap");
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-const { default: render } = await import(`./pages/${page}.js?v=20261215075145`);
+const { default: render } = await import(`./pages/${page}.js?v=20261215080742`);
 await render(main);
