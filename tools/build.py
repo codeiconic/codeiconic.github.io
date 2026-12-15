@@ -44,7 +44,7 @@ open("css/site.css", "w").write("\n".join(mini(open(f"css/{n}.css").read()) for 
 # ---- 3. pages ----
 NAV = [("Events", "calendar.html"), ("Archive", "past.html"), ("About", "about.html")]   # Contact lives in the footer and the menu
 MENU = [("Home", "index.html")] + NAV + [("Contact", "contact.html"), ("Join free", "membership.html")]
-URL = (C["customDomainUrl"] if C["useCustomDomain"] else C["siteUrl"]).rstrip("/")
+URL = ((C.get("customDomainUrl") if C["useCustomDomain"] else None) or C["siteUrl"]).rstrip("/")
 digits = re.sub(r"\D", "", C["phone"])[-10:]
 tel, wa = "tel:+91" + digits, f"https://wa.me/91{digits}?text=Hi%20code%3Aiconic"
 PARENT = {"event.html": "calendar.html"}   # inner pages keep their parent button highlighted

@@ -3,7 +3,7 @@ export default {
   name: "code:iconic",
   // Flip to true once GoDaddy DNS points at GitHub Pages: it writes the CNAME file and switches canonical/share/sitemap URLs to the custom domain.
   useCustomDomain: false,
-  customDomainUrl: "https://codeiconic.co.in",
+  // customDomainUrl: "https://codeiconic.co.in",   // re-enable with useCustomDomain once GoDaddy DNS is ready
   siteUrl: "https://codeiconic.github.io",
   heroTitle: ["Meet women in Chennai.", "Make things together."],   // [plain line, script accent line]
   lede: "code:iconic is a free women's social club in Chennai. We meet for crochet, journaling, picnics, brunch and book club. Join in a minute, then come to whatever sounds fun.",

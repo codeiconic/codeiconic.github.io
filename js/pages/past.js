@@ -1,7 +1,7 @@
-import { h } from "../lib/dom.js?v=20261215133430";
-import { past, pretty, imgSrc } from "../lib/events.js?v=20261215133430";
-import { liveEvents } from "../lib/events-live.js?v=20261215133430";
-import { head } from "../components/pagehead.js?v=20261215133430";
+import { h } from "../lib/dom.js?v=20261215133700";
+import { past, pretty, imgSrc } from "../lib/events.js?v=20261215133700";
+import { liveEvents } from "../lib/events-live.js?v=20261215133700";
+import { head } from "../components/pagehead.js?v=20261215133700";
 
 export default async function pastEvents(main) {
   const list = h("div");

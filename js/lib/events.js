@@ -1,6 +1,6 @@
 /* Events come from the published Google Sheet (CSV). */
-import C from "../config.js?v=20261215133430";
-import { h } from "./dom.js?v=20261215133430";
+import C from "../config.js?v=20261215133700";
+import { h } from "./dom.js?v=20261215133700";
 
 export function parseCSV(t) {
   const rows = []; let r = [], f = "", q = false;
