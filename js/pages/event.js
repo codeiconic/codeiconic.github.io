@@ -1,9 +1,9 @@
-import C from "../config.js?v=20261215133700";
-import { h, safeUrl } from "../lib/dom.js?v=20261215133700";
-import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261215133700";
-import { liveEvents } from "../lib/events-live.js?v=20261215133700";
-import { contactForm } from "../lib/forms.js?v=20261215133700";
-import { head } from "../components/pagehead.js?v=20261215133700";
+import C from "../config.js?v=20261215191358";
+import { h, safeUrl } from "../lib/dom.js?v=20261215191358";
+import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261215191358";
+import { liveEvents } from "../lib/events-live.js?v=20261215191358";
+import { contactForm } from "../lib/forms.js?v=20261215191358";
+import { head } from "../components/pagehead.js?v=20261215191358";
 
 export default async function event(main) {
   const id = new URLSearchParams(location.search).get("e");
