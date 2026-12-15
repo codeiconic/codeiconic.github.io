@@ -1,7 +1,10 @@
 // Everything you may want to edit lives here. Events live in the Google Sheet.
 export default {
   name: "code:iconic",
-  siteUrl: "https://codeiconic.co.in",   // custom domain (GoDaddy DNS -> GitHub Pages); also written to CNAME, sitemap and share tags
+  // Flip to true once GoDaddy DNS points at GitHub Pages: it writes the CNAME file and switches canonical/share/sitemap URLs to the custom domain.
+  useCustomDomain: false,
+  customDomainUrl: "https://codeiconic.co.in",
+  siteUrl: "https://codeiconic.github.io",
   heroTitle: ["Meet women in Chennai.", "Make things together."],   // [plain line, script accent line]
   lede: "code:iconic is a free women's social club in Chennai. We meet for crochet, journaling, picnics, brunch and book club. Join in a minute, then come to whatever sounds fun.",
   tagline: "Free to join. Come to one event and see how it feels.",

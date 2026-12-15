@@ -1,8 +1,8 @@
 /* Home page pieces: the next-gathering countdown, the founder strip and the Instagram strip. */
-import C from "../config.js?v=20261215133212";
-import { h, arch, logoMark, safeUrl } from "../lib/dom.js?v=20261215133212";
-import { icon } from "../lib/icons.js?v=20261215133212";
-import { startOf, pretty } from "../lib/events.js?v=20261215133212";
+import C from "../config.js?v=20261215133430";
+import { h, arch, logoMark, safeUrl } from "../lib/dom.js?v=20261215133430";
+import { icon } from "../lib/icons.js?v=20261215133430";
+import { startOf, pretty } from "../lib/events.js?v=20261215133430";
 
 /* Counts down to the next event; call .update(event | null) whenever the sheet changes. */
 export function nextUp() {
