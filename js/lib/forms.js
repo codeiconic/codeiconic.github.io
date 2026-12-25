@@ -1,5 +1,5 @@
 /* Forms post straight into Google Forms (formResponse). The browser can't read the reply (no-cors), so a resolved request counts as sent. */
-import { h, $ } from "./dom.js?v=20261215191945";
+import { h, $ } from "./dom.js?v=20261225212931";
 
 const PHONE = /^\+?[0-9][0-9 \-]{8,17}[0-9]$/, EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -7,6 +7,8 @@ export const field = (label, name, attrs) => h("label", null, label, attrs.rows 
 
 async function postToForm(cfg, values) {
   if (!cfg.action) throw new Error("not-configured");
+  // Until the Google Form has an Event question, the event name travels inside the first answer.
+  if (values.event && !cfg.fields.event) values = { ...values, who: `[${values.event}] ${values.who || ""}` };
   const fd = new FormData();
   for (const [k, entry] of Object.entries(cfg.fields)) if (entry && k in values) fd.append(entry, values[k]);
   await fetch(cfg.action, { method: "POST", mode: "no-cors", body: fd });
@@ -28,7 +30,7 @@ export function contactForm({ cfg, extra, more = [], askEmail = true, button, su
     for (const [k] of more) v[k] = (f[k] || "").trim().slice(0, 1000);   // optional extra questions
     err.hidden = true;
     if (v.name.length < 2 || (askEmail && !EMAIL.test(v.email)) || !PHONE.test(v.phone) || (extra && v.message.length < 10) || more.some(([k, , a]) => a.required && v[k].length < 2)) {
-      err.textContent = "Please fill in every field" + (askEmail ? ": your name, a valid email and a phone number" : "") + (extra || more.length ? ", and answer the questions" : "") + ".";
+      err.textContent = "Please fill in every field" + (askEmail ? ": your name, a valid email and a phone number" : "") + (extra || more.length ? ", and answer the questions" : "") + (extra ? " (at least 10 characters about you)" : "") + ".";
       err.hidden = false; return;
     }
     const btn = $("button", form); btn.disabled = true;

@@ -1,9 +1,9 @@
-import C from "../config.js?v=20261215191945";
-import { h, safeUrl } from "../lib/dom.js?v=20261215191945";
-import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261215191945";
-import { liveEvents } from "../lib/events-live.js?v=20261215191945";
-import { contactForm } from "../lib/forms.js?v=20261215191945";
-import { head } from "../components/pagehead.js?v=20261215191945";
+import C from "../config.js?v=20261225212931";
+import { h, safeUrl } from "../lib/dom.js?v=20261225212931";
+import { pretty, todayISO, imgSrc } from "../lib/events.js?v=20261225212931";
+import { liveEvents } from "../lib/events-live.js?v=20261225212931";
+import { contactForm } from "../lib/forms.js?v=20261225212931";
+import { head } from "../components/pagehead.js?v=20261225212931";
 
 export default async function event(main) {
   const id = new URLSearchParams(location.search).get("e");
@@ -14,7 +14,8 @@ export default async function event(main) {
     document.title = e.title + " · " + C.name;
     const form = h("div");
     if (e.date < todayISO()) form.append(h("p", { class: "note" }, "Registration for this event has closed. ", h("a", { href: "calendar.html" }, "See upcoming events"), "."));
-    else form.append(contactForm({ cfg: C.registerForm, button: "Reserve my spot", more: C.registerQuestions, askEmail: false,
+    else form.append(contactForm({ cfg: C.registerForm, button: "Reserve my spot", more: /vision/i.test(e.title) ? C.registerQuestions : [], askEmail: false,
+      extraValues: { event: `${e.title}, ${e.date}`, ...(/vision/i.test(e.title) ? {} : { who: "Not asked", goals: "Not asked" }) },
       success(bot) {
         form.replaceChildren(bot ? "" : h("div", { class: "note", role: "status" }, h("h3", null, "You're on the list."), h("p", null, "We've received your registration and will confirm your spot on WhatsApp.")),
           !bot && safeUrl(e.link) && h("p", null, h("a", { class: "btn", href: safeUrl(e.link), rel: "noopener" }, "Payment and details")));

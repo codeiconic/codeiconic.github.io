@@ -46,7 +46,7 @@ export default {
 
   // Google Forms: `action` is the form's .../formResponse URL, `fields` maps our fields to its entry.NNN ids.
   registerForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSd2PQBLORqpE-TgJrJrn6kV2Yaf5Zgv2z30uUzO0IDJWUzHhA/formResponse",
-    fields: { name: "entry.2092647898", phone: "entry.1932758490", who: "entry.1459549801", goals: "entry.537801908" } },
+    fields: { event: "", name: "entry.2092647898", phone: "entry.1932758490", who: "entry.1459549801", goals: "entry.537801908" } },
   // The two questions on the registration form besides name and phone. Keys match registerForm.fields.
   registerQuestions: [
     ["who", "Describe who you want to be in 2027 (be as specific as you can be)", { rows: 3, maxlength: 1000, required: true }],
@@ -55,19 +55,22 @@ export default {
   memberForm: { action: "https://docs.google.com/forms/d/e/1FAIpQLSfWJ9Ootrg3DxA1UAmzwD61qAPnmeibn3cZsTNs1lgaDydjjA/formResponse",
     fields: { message: "entry.438693767", name: "entry.2092647898", email: "entry.997670100", phone: "entry.1932758490" } },
 
-  // Founder page (about.html). Design only: swap in the real words later.
   story: {
     kicker: "Founder",
     title: "Jaisu's Story",
     banner: "images/archive/group-1.webp",
     paragraphs: [
-      "A short opening that tells people who Jaisu is and why code:iconic exists. Two or three sentences work best.",
-      "How it began. Add the moment the idea for code:iconic came to life, in Jaisu's own words.",
-      "Who it is for. Add a few lines about the women who come along and what they find here.",
-      "Where it is going. Add what Jaisu hopes the community becomes in Chennai and beyond."
+      "I'm Jaisu, founder of code:iconic. I'm an engineer, a student, a designer, a sister, a daughter, a girlfriend and many things every typical Indian woman is, but is rarely appreciated for.",
+      "When I moved to Chennai from home, I couldn't find one group of friends who supported my dreams and helped me grow while also having fun. Not in office, not in college. Other communities focused on fun, and that wasn't enough.",
+      "So I built code:iconic for women who are iconic: hustling, smart, sexy, ambitious and spontaneous, who want to build their own empire and make the most of life.",
+      "Our mission: to bring women together to find like-minded people and grow while having fun.",
+      "Our vision: every woman here reaching her highest, hottest self while living her life.",
+      "Our theme: don't just have fun. Learn, grow and level up.",
+      "Who it's for: women in their 20s in Chennai, whether you're in IT, in college, new to the city or still looking for your people. A space to express yourself and feel heard and loved.",
+      "What we hope you do here: find your friend group, share your milestones, try new things and pull each other up."
     ],
     photo: ["images/archive/table-2.webp", "Making things together"],
-    quote: "A line from Jaisu that sums up what code:iconic is about.",
+    quote: "Helping women reach their highest, hottest self while living their life.",
     pair: [["images/archive/crochet.webp", "Crochet and chats"], ["images/archive/circle-2.webp", "Proud of what we made"]]
   }
 };

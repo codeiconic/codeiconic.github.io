@@ -1,7 +1,7 @@
-import C from "../config.js?v=20261215191945";
-import { h } from "../lib/dom.js?v=20261215191945";
-import { contactForm, field } from "../lib/forms.js?v=20261215191945";
-import { head } from "../components/pagehead.js?v=20261215191945";
+import C from "../config.js?v=20261225212931";
+import { h } from "../lib/dom.js?v=20261225212931";
+import { contactForm, field } from "../lib/forms.js?v=20261225212931";
+import { head } from "../components/pagehead.js?v=20261225212931";
 
 export default function membership(main) {
   main.classList.add("narrow");
