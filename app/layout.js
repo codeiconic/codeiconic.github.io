@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import C from "@/lib/config";
 import Nav from "@/components/Nav";
+import StickyJoin from "@/components/StickyJoin";
 import { whatsapp } from "@/lib/links";
 import "./globals.css";
 
@@ -40,7 +41,7 @@ export default function Layout({ children }) {
           </div>
           <p className="wrap legal">{C.city}, India · ©&nbsp;code:iconic</p>
         </footer>
-        <a className="btn solid sticky-join" href={whatsapp(C.phone, "Hi code:iconic, I'd like to join.")}>Join on WhatsApp</a>
+        <StickyJoin href={whatsapp(C.phone, "Hi code:iconic, I'd like to join.")} />
       </body>
     </html>
   );
