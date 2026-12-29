@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import C from "@/lib/config";
 import { getEvents, todayISO, pretty, imgSrc, safeUrl, calendarUrl } from "@/lib/events";
 import SignupForm, { Field } from "@/components/SignupForm";
+import { NAME, PHONE, ABOUT } from "@/lib/rules";
 import { register } from "@/app/actions";
 
 export const revalidate = 300;
@@ -34,9 +35,9 @@ export default async function Event({ params }) {
       {open ? (
         <SignupForm action={register.bind(null, e.id)} button="Reserve my spot" done={["You're on the list.", "We've got your registration and will confirm your spot on WhatsApp."]} doneLink={safeUrl(e.link)}>
           {[
-            <Field key="name" label="Full name" name="name" maxLength={100} autoComplete="name" />,
-            <Field key="phone" label="Phone number (WhatsApp preferred)" name="phone" type="tel" maxLength={20} autoComplete="tel" placeholder="+91 98765 43210…" />,
-            ...questions.map(([name, label, attrs]) => <Field key={name} label={label} name={name} rows={attrs.rows} maxLength={attrs.maxlength} />)
+            <Field key="name" label="Full name" name="name" {...NAME} autoComplete="name" />,
+            <Field key="phone" label="Phone number (WhatsApp preferred)" name="phone" type="tel" {...PHONE} autoComplete="tel" placeholder="+91 98765 43210…" />,
+            ...questions.map(([name, label, attrs]) => <Field key={name} label={label} name={name} rows={attrs.rows} {...ABOUT} maxLength={attrs.maxlength} />)
           ]}
         </SignupForm>
       ) : <p className="card">Registration for this event has closed.</p>}
