@@ -7,7 +7,7 @@ const csp = [
 
 export default {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [65, 75], minimumCacheTTL: 31536000 },
   headers: async () => [{ source: "/:path*", headers: [
     { key: "Content-Security-Policy", value: csp },
     { key: "X-Content-Type-Options", value: "nosniff" },

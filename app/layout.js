@@ -31,7 +31,7 @@ export default function Layout({ children }) {
         <main id="main">{children}</main>
         <footer className="site-footer">
           <div className="wrap foot">
-            <div><Image src="/images/logo/logo.webp" alt="code:iconic" width={160} height={110} /><p className="lead">{C.tagline}</p></div>
+            <div><span className="foot-logo"><Image src="/images/logo/logo.webp" alt="code:iconic" width={160} height={110} /></span><p className="lead">{C.tagline}</p></div>
             <nav aria-label="Footer">
               <Link href="/events">Events</Link><Link href="/archive">Archive</Link><Link href="/about">Jaisu&rsquo;s story</Link><Link href="/contact">Contact</Link><Link href="/join">Join free</Link>
             </nav>

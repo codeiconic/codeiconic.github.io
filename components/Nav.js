@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS = [["/events", "Events"], ["/archive", "Archive"], ["/about", "About"], ["/contact", "Contact"]];
+const LINKS = [["/", "Home"], ["/events", "Events"], ["/archive", "Archive"], ["/about", "About"], ["/contact", "Contact"]];
 
 export default function Nav() {
   const path = usePathname();
   const items = LINKS.map(([href, label]) => (
-    <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}
+    <Link key={href} href={href} aria-current={(href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined}
       onClick={() => document.getElementById("menu")?.matches(":popover-open") && document.getElementById("menu").hidePopover()}>{label}</Link>
   ));
   return (
