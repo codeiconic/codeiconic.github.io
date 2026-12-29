@@ -11,7 +11,7 @@ const find = async params => { const { id } = await params; return (await getEve
 
 export async function generateMetadata({ params }) {
   const e = await find(params);
-  return e ? { title: e.title, description: e.description || `Register for ${e.title} in ${C.city}.` } : {};
+  return e ? { description: e.description || `Register for ${e.title} in ${C.city}.` } : {};
 }
 
 export default async function Event({ params }) {

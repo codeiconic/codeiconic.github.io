@@ -17,11 +17,11 @@ export default async function Home() {
       <section className="hero">
         <Slides images={C.slides} />
         <div className="wrap hero-in">
-          <p className="kicker"><span translate="no">code:iconic</span> · Chennai · Erode · Hyderabad · Salem</p>
-          <h1>{C.heroTitle[0]} <em>{C.heroTitle[1]}</em></h1>
-          <p className="lead">{C.lede}</p>
+          <h1 className="wordmark" translate="no">CODE<i>:</i>ICONIC</h1>
+          <p className="motto">{C.heroTitle[0]} <em>{C.heroTitle[1]}</em></p>
           <div className="actions"><a className="btn solid" href={wa}>Join on WhatsApp</a><a className="btn" href="#events">See what&rsquo;s on</a></div>
         </div>
+        <ul className="cities" aria-label="Where we meet">{C.cities.map(c => <li key={c}>{c}</li>)}</ul>
       </section>
 
       <section className="wrap section" id="events">

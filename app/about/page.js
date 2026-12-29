@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import C from "@/lib/config";
 
-export const metadata = { title: "Jaisu's story", description: "Why Jaisu started code:iconic." };
+export const metadata = { description: "Why Jaisu started code:iconic." };
 
 export default function About() {
   const S = C.story, [first, ...rest] = S.paragraphs;

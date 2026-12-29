@@ -2,7 +2,7 @@ import Image from "next/image";
 import C from "@/lib/config";
 import { whatsapp, phoneDigits } from "@/lib/links";
 
-export const metadata = { title: "Contact", description: "Get in touch with code:iconic." };
+export const metadata = { description: "Get in touch with code:iconic." };
 
 export default function Contact() {
   const p = phoneDigits(C.phone);

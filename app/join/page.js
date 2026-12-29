@@ -4,7 +4,7 @@ import SignupForm, { Field } from "@/components/SignupForm";
 import { NAME, PHONE, EMAIL, ABOUT } from "@/lib/rules";
 import { join } from "@/app/actions";
 
-export const metadata = { title: "Join free", description: "Join code:iconic for free and hear about every event." };
+export const metadata = { description: "Join code:iconic for free and hear about every event." };
 
 export default function Join() {
   return (

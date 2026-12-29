@@ -12,9 +12,9 @@ const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes
 
 export const metadata = {
   metadataBase: new URL(C.siteUrl),
-  title: { default: "code:iconic · Women's social club", template: "%s · code:iconic" },
+  title: "CODE:ICONIC",
   description: "A free women's social club in Chennai, Erode, Hyderabad and Salem. Crochet, journaling, picnics, brunch, vision boards, Galentine's and book club.",
-  openGraph: { type: "website", siteName: "code:iconic", images: "/images/logo/logo-og.png" }
+  openGraph: { type: "website", title: "CODE:ICONIC", siteName: "CODE:ICONIC", images: "/images/logo/logo-og.png" }
 };
 export const viewport = { themeColor: "#4A0B0C" };
 
@@ -39,7 +39,7 @@ export default function Layout({ children }) {
               <a href={C.instagram}>Instagram</a><a href={whatsapp(C.phone)}>WhatsApp</a><a href={`mailto:${C.email}`}>Email</a>
             </nav>
           </div>
-          <p className="wrap legal">{C.cities} · ©&nbsp;code:iconic</p>
+          <p className="wrap legal">{C.cities.slice(0, -1).join(", ")} and {C.cities.at(-1)} · ©&nbsp;code:iconic</p>
         </footer>
         <StickyJoin href={whatsapp(C.phone, "Hi code:iconic, I'd like to join.")} />
       </body>

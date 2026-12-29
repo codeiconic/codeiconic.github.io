@@ -3,7 +3,7 @@ import { blocks } from "@/lib/collage";
 import Photo from "@/components/Photo";
 
 export const revalidate = 300;
-export const metadata = { title: "Archive", description: "Photos from past code:iconic events." };
+export const metadata = { description: "Photos from past code:iconic events." };
 
 // photos named "...-wide" get a full-width banner above the collage
 const wide = p => /-wide\.\w+$/.test(p);
