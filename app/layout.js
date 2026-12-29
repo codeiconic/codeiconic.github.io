@@ -1,4 +1,4 @@
-import { Figtree, Fraunces } from "next/font/google";
+import { Anton, Figtree, Fraunces } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
 import C from "@/lib/config";
@@ -7,8 +7,9 @@ import StickyJoin from "@/components/StickyJoin";
 import { whatsapp } from "@/lib/links";
 import "./globals.css";
 
+const brand = Anton({ subsets: ["latin"], weight: "400", variable: "--font-brand" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
-const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT", "opsz"], variable: "--font-display" });
+const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT"], variable: "--font-display" });
 
 export const metadata = {
   metadataBase: new URL(C.siteUrl),
@@ -20,7 +21,7 @@ export const viewport = { themeColor: "#4A0B0C" };
 
 export default function Layout({ children }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${brand.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">

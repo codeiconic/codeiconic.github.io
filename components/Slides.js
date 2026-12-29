@@ -12,7 +12,7 @@ export default function Slides({ images }) {
   }, [images.length]);
   return (
     <div className="slides">
-      {images.map((src, k) => (k === 0 || ready) && (
+      {images.map((src, k) => (k === 0 || (ready && [0, 1, images.length - 1].includes((k - i + images.length) % images.length))) && (
         <Image key={src} src={src} alt={k === 0 ? "Women at a code:iconic event" : ""} fill sizes="100vw" quality={65}
           priority={k === 0} loading={k === 0 ? undefined : "eager"} className={k === i ? "on" : ""} />
       ))}

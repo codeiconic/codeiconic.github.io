@@ -46,8 +46,8 @@ p{text-wrap:pretty}
 .slides img{object-fit:cover;opacity:0;transition:opacity 1s}.slides img.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--wine) 0%,#4a0b0cd9 40%,#4a0b0c80 100%)}
 .hero-in{width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-block:7rem 3rem;color:#fff}
-.hero .wordmark{font-size:clamp(2rem,13.2vw,10rem);line-height:.95;letter-spacing:-.01em;white-space:nowrap;overflow-wrap:normal;margin-bottom:1rem;color:var(--pink);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:600;text-shadow:0 .08em .5em #0006}
-.wordmark i{font-style:normal;color:#fff}
+.hero .wordmark{font-family:var(--font-brand),Impact,sans-serif;font-weight:400;font-size:clamp(2.5rem,19vw,14rem);line-height:1;letter-spacing:.015em;white-space:nowrap;overflow-wrap:normal;margin-bottom:1rem;color:var(--pink);text-shadow:0 .06em .4em #0006}
+.wordmark i{font-style:normal;color:#fff;margin-inline:.03em}
 .motto{font-family:var(--font-display),Georgia,serif;font-size:clamp(1.25rem,3vw,2.25rem);line-height:1.25;margin-bottom:2rem;text-wrap:balance}
 .motto em{color:var(--pink)}
 .hero .actions{justify-content:center}

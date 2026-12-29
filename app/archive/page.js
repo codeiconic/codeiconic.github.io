@@ -27,7 +27,7 @@ export default async function Archive() {
                   {photos.filter(wide).map(p => <div key={p} className="frame wide"><Photo src={imgSrc(p)} alt={`${e.title} photo`} sizes="(max-width: 760px) 100vw, 66rem" /></div>)}
                   {blocks(photos.filter(p => !wide(p))).map((block, i) => (
                     <div key={i} className={`block n${block.length}`}>
-                      {block.map(p => <div key={p} className={/-card\.\w+$/.test(p) ? "frame text" : "frame"}><Photo src={imgSrc(p)} alt={`${e.title} photo`} sizes="(max-width: 760px) 100vw, 33rem" /></div>)}
+                      {block.map((p, k) => <div key={p} className={/-card\.\w+$/.test(p) ? "frame text" : "frame"}><Photo src={imgSrc(p)} alt={`${e.title} photo`} sizes={k ? "(max-width: 760px) 50vw, 17rem" : "(max-width: 760px) 100vw, 33rem"} /></div>)}
                     </div>
                   ))}
                 </div>
