@@ -37,6 +37,7 @@ export default async function Event({ params }) {
           {[
             <Field key="name" label="Full name" name="name" {...NAME} autoComplete="name" />,
             <Field key="phone" label="Phone number (WhatsApp preferred)" name="phone" type="tel" {...PHONE} autoComplete="tel" placeholder="+91 98765 43210…" />,
+            <Field key="city" label="City" name="city" options={C.cities} />,
             ...questions.map(([name, label, attrs]) => <Field key={name} label={label} name={name} rows={attrs.rows} {...ABOUT} maxLength={attrs.maxlength} />)
           ]}
         </SignupForm>

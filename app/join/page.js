@@ -17,6 +17,7 @@ export default function Join() {
           <Field key="name" label="Full name" name="name" {...NAME} autoComplete="name" />,
           <Field key="email" label="Email" name="email" type="email" spellCheck={false} {...EMAIL} autoComplete="email" />,
           <Field key="phone" label="Phone number (WhatsApp preferred)" name="phone" type="tel" {...PHONE} autoComplete="tel" placeholder="+91 98765 43210…" />,
+          <Field key="city" label="City" name="city" options={C.cities} />,
           <Field key="message" label="Tell us a little about yourself" name="message" rows={4} {...ABOUT} maxLength={500} placeholder="What you love doing, what you want to try…" />
         ]}
       </SignupForm>

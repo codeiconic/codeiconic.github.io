@@ -1,7 +1,8 @@
 "use client";
 import { startTransition, useActionState } from "react";
 
-export function Field({ label, name, rows, ...attrs }) {
+export function Field({ label, name, rows, options, ...attrs }) {
+  if (options) return <label>{label}<select name={name} required defaultValue="" {...attrs}><option value="" disabled>Choose one</option>{options.map(o => <option key={o}>{o}</option>)}</select></label>;
   const Tag = rows ? "textarea" : "input";
   return <label>{label}<Tag name={name} rows={rows} required {...attrs} /></label>;
 }

@@ -88,7 +88,7 @@ dt{color:var(--muted)}
 
 .form{background:var(--pink);color:var(--wine);color-scheme:light;display:grid;gap:1rem}
 label{display:grid;gap:.375rem;font-weight:600;font-size:.9375rem}
-input,textarea{width:100%;min-height:2.75rem;padding:.625rem .875rem;border:1px solid #4a0b0c66;border-radius:.625rem;background:#fff;color:var(--wine);font:400 1rem var(--font-body),sans-serif}
+input,textarea,select{width:100%;min-height:2.75rem;padding:.625rem .875rem;border:1px solid #4a0b0c66;border-radius:.625rem;background:#fff;color:var(--wine);font:400 1rem var(--font-body),sans-serif}
 textarea{resize:vertical}
 .form .btn.solid{background:var(--wine);border-color:var(--wine);color:var(--pink);justify-self:start}
 .bad{color:#8a1220;font-weight:600}
