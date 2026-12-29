@@ -147,3 +147,4 @@ details{border:var(--border);border-radius:var(--r);padding-inline:1.25rem;margi
   .event .btn{grid-column:2;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.page p+.form{margin-top:1.5rem}
