@@ -10,7 +10,7 @@ export default function About() {
     <div className="wrap page">
       <h1>Jaisu&rsquo;s <em>story</em></h1>
       <div className="split">
-        <Image src={S.banner} alt="The code:iconic group" width={1400} height={1050} sizes="(max-width: 760px) 100vw, 50vw" priority />
+        <Image src={S.photo[0]} alt={S.photo[1]} width={800} height={1000} sizes="(max-width: 760px) 100vw, 50vw" priority />
         <div><p className="lead">{first}</p>{rest.map(p => <p key={p}>{p}</p>)}</div>
       </div>
       <blockquote>{S.quote}</blockquote>

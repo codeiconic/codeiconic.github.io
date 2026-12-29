@@ -2,7 +2,7 @@ import { getEvents, upcoming, monthName } from "@/lib/events";
 import EventRow from "@/components/EventRow";
 
 export const revalidate = 300;
-export const metadata = { title: "Events", description: "Upcoming code:iconic events in Chennai. Pick a date and register." };
+export const metadata = { title: "Events", description: "Upcoming code:iconic events in Chennai, Erode, Hyderabad and Salem. Pick a date and register." };
 
 export default async function Events() {
   const up = upcoming(await getEvents());

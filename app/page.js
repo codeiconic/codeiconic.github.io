@@ -17,7 +17,7 @@ export default async function Home() {
       <section className="hero">
         <Slides images={C.slides} />
         <div className="wrap hero-in">
-          <p className="kicker"><span translate="no">code:iconic</span> · Women&rsquo;s social club, Chennai</p>
+          <p className="kicker">Chennai · Erode · Hyderabad · Salem</p>
           <h1>{C.heroTitle[0]} <em>{C.heroTitle[1]}</em></h1>
           <p className="lead">{C.lede}</p>
           <div className="actions"><a className="btn solid" href={wa}>Join on WhatsApp</a><a className="btn" href="#events">See what&rsquo;s on</a></div>
