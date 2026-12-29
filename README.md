@@ -1,44 +1,33 @@
 # code:iconic
 
-Static events website for the code:iconic community in Chennai. No server or database.
+Website for the code:iconic women's social club in Chennai. Next.js (App Router) on Vercel.
+Events come from a Google Sheet; sign-ups go to two Google Forms. No database.
 
-- **Events:** Google Sheet (published as CSV). **Sign-ups:** two Google Forms. **Hosting:** GitHub Pages.
-- **Home:** full-photo hero, what we do (crochet, journaling, picnics, brunch, vision boards, Galentine's, book club), upcoming events, a small tile section modelled on leborrel.nl (only the Instagram strip is a link) (next-event countdown, cartridge and ticket refresh themselves from the sheet every 5 minutes), and the membership band. **About** is a biography page modelled on sophiawebster.com, with the same header and menu as every other page.
-- **Look:** wine `#4A0B0C` and pink `#E6BDC5` only (tints are mixed from them): a wine page with pink ink and soft pink glows, flipped to pink on the founder page and footer. Logo: the lips poster (`images/logo/`). Icons: IBM Carbon (`js/lib/icons.js`). Type, all system fonts: Avenir Next for text, Didot (thin) for leads, Impact (thick, dark) for titles, Snell Roundhand script for one accent word per title, system UI for labels. One button size everywhere (`--btn-h`, `--btn-px`, `--btn-fs` in `css/tokens.css`). Everything is in rem on a 90% root. Note: GitHub Pages ignores files that start with an underscore, so never name a module `_something.js`; a `.nojekyll` file is also in the repo root.
-
-## Structure
+## Run
+```bash
+npm install
 ```
-index.html calendar.html past.html event.html membership.html about.html contact.html 404.html   page shells
-css/   tokens → base → layout → components → home / about / contact   (bundled into css/site.css by the build)   (cascade layers, standard 4/8px + type scale)
-js/
-  config.js            everything you edit: text, links, sheet + form IDs, photos, founder story
-  main.js              picks header variant, footer and the page module
-  lib/                 dom.js (helpers, icons) · events.js (sheet, dates, calendar file) · forms.js (Google Forms)
-  components/          hero.js (slideshow) · tiles.js (tile cards) · pagehead.js
-  pages/               one module per page
-images/  archive/ (event photos) · logo/ · events/ (posters)
+```bash
+npm run dev
 ```
+`npm test` checks the sheet parser and form validation.
 
 ## Edit content
 | What | Where |
 |---|---|
-| Events (add / hide / edit) | Google Sheet "Events" tab, live in ~5 minutes |
-| Registrations and sign-ups | The two Google Forms' response sheets |
-| Text, links, photos, founder story | `js/config.js` |
-| Event posters | add file to `images/events/`, put filename in the sheet |
+| Events | Google Sheet "Events" tab (live in about 5 minutes) |
+| Text, links, photos, FAQ, Jaisu's story | `lib/config.js` |
+| Event posters | add to `public/images/events/`, put the filename in the sheet, push |
 
 Sheet columns: `title, date, time, venue, price, description, image, link, published, photos` (`published` = `TRUE` to show).
 
-## Deploy
-GitHub Pages caches files for 10 minutes and serves no build step, so before every push run:
+## Deploy (Vercel)
+1. vercel.com → Add New → Project → import this repository (Next.js is detected; no settings needed).
+2. Project → Settings → Domains → add `codeiconic.co.in`, then enter the DNS records Vercel shows into GoDaddy → DNS.
+3. Optional: set `NEXT_PUBLIC_SITE_URL` to the public address if it differs from Vercel's production domain.
 
-```bash
-python3 tools/build.py
-```
+Every push to the production branch redeploys.
 
-It writes every page with a static header, footer and Home hero (they paint before any JavaScript), bundles `css/*.css` into `css/site.css`, stamps `?v=<time>` on every import, adds preloads, and versions the service worker (`sw.js`). Edit the sources (`css/*.css`, `js/`, `tools/build.py`), never the generated `*.html` or `css/site.css`.
-
-## Run locally
-```bash
-python3 -m http.server 8000     # ES modules need http://, not file://
-```
+## Security
+Form input is validated on the server, there is a honeypot field, and `next.config.mjs` sets a CSP and related headers.
+There is no rate limiting; add Vercel's firewall rule on `/join` and `/events/*` if spam appears.
